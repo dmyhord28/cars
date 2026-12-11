@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>APEX MID-CLASS – Złoty środek motoryzacji</title>
+<meta name="claude:search" content="Jasny, magazynowy katalog samochodów klasy średniej z rankingiem redakcji, rozwijaną wkładką filtrów, szczegółowymi ocenami i porównywarką. Papierowa kolorystyka, szeryfowe nagłówki i zdjęcia aut.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("apex-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{paper:'rgb(var(--paper) / <alpha-value>)',ink:'rgb(var(--ink) / <alpha-value>)',forest:'rgb(var(--forest) / <alpha-value>)',card:'rgb(var(--card) / <alpha-value>)',cream:'#EEE9DD',ember:'#E4572E',gold:'#C99A2E'},fontFamily:{serif:['Fraunces','serif'],sans:['Inter','system-ui','sans-serif'],mono:['JetBrains Mono','monospace']}}}}</script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;color:rgb(var(--ink));font-family:Inter,system-ui,sans-serif;background-color:rgb(var(--paper));background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
+.reveal{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.reveal.in{opacity:1;transform:none;filter:none}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.95);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.rise{animation:rise .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wheel{transform-box:fill-box;transform-origin:center}
+.group:hover .wheel,.spin .wheel{animation:spin .7s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes drive{from{transform:translateX(-36px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+.fold{display:grid;transition:grid-template-rows .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.fold>div{overflow:hidden}
+input[type=range]{accent-color:#E4572E}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+:root{--paper:238 233 221;--ink:20 23 26;--forest:18 38 29;--card:248 245 236;--tile:243 238 225;--orb:.3;color-scheme:light}
+:root[data-theme="dark"]{--paper:14 18 16;--ink:236 231 219;--forest:22 42 32;--card:24 30 27;--tile:26 33 29;--orb:.22;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){--paper:14 18 16;--ink:236 231 219;--forest:22 42 32;--card:24 30 27;--tile:26 33 29;--orb:.22;color-scheme:dark}}
+.orb{position:absolute;border-radius:9999px;filter:blur(90px);opacity:var(--orb)}
+.spot{position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(228,87,46,.13),transparent 60%)}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(rgb(var(--ink)/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--ink)/.06) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(75% 60% at 50% 25%,#000,transparent);mask-image:radial-gradient(75% 60% at 50% 25%,#000,transparent);animation:grid 24s linear infinite}
+@keyframes grid{to{background-position:72px 72px}}
+@keyframes drift1{to{transform:translate(-9rem,11rem) scale(1.2)}}
+@keyframes drift2{to{transform:translate(13rem,-7rem) scale(1.3)}}
+@keyframes drift3{to{transform:translate(-11rem,-9rem) scale(1.15)}}
+@keyframes spinin{from{transform:rotate(-180deg) scale(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes road{to{background-position:-90px 0}}
+.road{height:2px;background:linear-gradient(90deg,rgb(var(--ink)/.4) 0 44px,transparent 44px) 0 0/90px 2px repeat-x;animation:road 1s linear infinite}
+.curtain{position:fixed;inset:0;z-index:100;background:#12261d;display:grid;place-items:center;color:#EEE9DD;pointer-events:none;animation:curtain 1.1s .75s cubic-bezier(.76,0,.24,1) forwards}
+.curtain span{font-family:Fraunces,serif;font-weight:800;font-size:clamp(1.4rem,5vw,2.6rem);animation:cin 1s ease-out both}
+@keyframes cin{from{opacity:0;letter-spacing:.6em}to{opacity:1;letter-spacing:.22em}}
+@keyframes curtain{to{transform:translateY(-101%);visibility:hidden}}
+.theming,.theming *{transition:background-color .7s,color .7s,border-color .7s,fill .7s!important}
+@media (prefers-reduced-motion:reduce){.curtain{display:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const htm=function(h){return function(strings,...vals){
+let s='';strings.forEach((x,i)=>{s+=x;if(i<vals.length)s+='\u0001'+i+'\u0002'});let p=0;
+const ph=t=>{const m=/^\u0001(\d+)\u0002$/.exec(t);return m?vals[+m[1]]:t};
+function nodes(){const out=[];while(p<s.length){if(s[p]==='<'){if(s[p+1]==='/')return out;out.push(el());}else{let q=s.indexOf('<',p);if(q<0)q=s.length;let t=s.slice(p,q);p=q;if(/\n/.test(t)){t=t.replace(/^\s*\n\s*|\s*\n\s*$/g,'').replace(/\s*\n\s*/g,' ');}
+ if(!t)continue;t.split(/(\u0001\d+\u0002)/).forEach(x=>{if(x==='')return;out.push(ph(x))});}}return out}
+function el(){p++;let st=p;while(!/[\s\/>]/.test(s[p]))p++;let tag=ph(s.slice(st,p));const props={};
+for(;;){while(/\s/.test(s[p]))p++;if(s[p]==='>'){p++;break}if(s[p]==='/'&&s[p+1]==='>'){p+=2;return h(tag,Object.keys(props).length?props:null)}
+ st=p;while(!/[\s=\/>]/.test(s[p]))p++;const n=s.slice(st,p);if(s[p]==='='){p++;if(s[p]==='"'){const e=s.indexOf('"',p+1);props[n]=s.slice(p+1,e);p=e+1}else{st=p;while(!/[\s>]/.test(s[p])&&!(s[p]==='/'&&s[p+1]==='>'))p++;props[n]=ph(s.slice(st,p))}}else props[n]=true}
+const ch=nodes();const e=s.indexOf('>',p);p=e+1;return h(tag,Object.keys(props).length?props:null,...ch)}
+const r=nodes();return r.length===1?r[0]:r}};
+const { useState, useEffect, useRef, useMemo } = React;
+const html = htm(React.createElement);
+const LABELS = ['Komfort jazdy','Koszty utrzymania','Design i wnętrze','Niezawodność','Stosunek ceny do jakości'];
+
+/* Pełna baza 9 modeli wraz z dwoma bezpośrednimi adresami URL z Wikimedia Commons */
+const CARS = [
+ {
+   id:'mazda6',
+   name:'Mazda 6',
+   variant:'2.5 Skyactiv-G 194 KM',
+   gen:'III gen. FL, 2018–2023',
+   body:'Kombi',
+   fuel:'Benzyna',
+   min:95000,max:125000,rating:8.7,hp:194,acc:7.9,fc:7.2,boot:522,
+   engine:'2.5 R4 wolnossący, 194 KM / 258 Nm',
+   trans:'Automat 6-biegowy',
+   drive:'Przedni (FWD)',
+   dim:'4805 × 1840 × 1480 mm',
+   color:'#7a1f2b',
+   images:[
+     'https://commons.wikimedia.org/wiki/Special:FilePath/2018_Mazda6_Touring_wagon_(2018-09-21)_01.jpg?width=960',
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Mazda6_Kombi_Skyactiv-G_194_Sports-Line_(III,_Facelift)_%E2%80%93_f_26092020.jpg?width=960'
+   ],
+   imgAlt:'Mazda 6 Kombi (III gen. FL)',
+   scores:[8.4,8.0,9.4,9.5,8.7],
+   pros:['Najpiękniejsza sylwetka w segmencie','Trwały, wolnossący silnik bez turbo','Wnętrze z materiałami jak w premium'],
+   cons:['Spalanie w mieście bywa wysokie','Ciaśniejsza druga kanapa niż w Superbie'],
+   verdict:'Dla kierowców, którzy cenią design i prostą, wytrzymałą mechanikę. To auto, które starzeje się z godnością, a koszty serwisu pozostają niskie.'
+ },
+ {
+   id:'superb',
+   name:'Škoda Superb',
+   variant:'2.0 TSI 190 KM DSG',
+   gen:'III gen., 2019–2023',
+   body:'Liftback',
+   fuel:'Benzyna',
+   min:110000,max:175000,rating:9.2,hp:190,acc:7.7,fc:7.0,boot:625,
+   engine:'2.0 TSI R4 turbo, 190 KM / 320 Nm',
+   trans:'DSG 7-biegowa',
+   drive:'Przedni (FWD)',
+   dim:'4869 × 1864 × 1470 mm',
+   color:'#2f6b4f',
+   images:[
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Skoda_Superb_III_Facelift_IMG_3625.jpg?width=960',
+     'https://commons.wikimedia.org/wiki/Special:FilePath/2019_Skoda_Superb_SE_L_Executive_TDi_2.0_Front.jpg?width=960'
+   ],
+   imgAlt:'Škoda Superb III generacji liftback',
+   scores:[9.0,8.0,8.6,8.6,9.8],
+   pros:['Przestrzeń jak w limuzynie klasy wyższej','Bagażnik 625 l i sprytne rozwiązania Simply Clever','Świetny stosunek ceny do jakości'],
+   cons:['Wnętrze mniej emocjonujące od konkurentów','Wymaga regularnej wymiany oleju w DSG'],
+   verdict:'Racjonalny faworyt redakcji. Idealny dla rodzin i osób pokonujących długie trasy, które chcą komfortu bez przepłacania.'
+ },
+ {
+   id:'arteon',
+   name:'Volkswagen Arteon',
+   variant:'2.0 TDI 190 KM DSG',
+   gen:'I gen., 2017–2023',
+   body:'Liftback',
+   fuel:'Diesel',
+   min:110000,max:160000,rating:8.8,hp:190,acc:7.8,fc:5.6,boot:563,
+   engine:'2.0 TDI R4, 190 KM / 400 Nm',
+   trans:'DSG 7-biegowa',
+   drive:'Przedni (FWD)',
+   dim:'4862 × 1871 × 1427 mm',
+   color:'#3b4a63',
+   images:[
+     'https://commons.wikimedia.org/wiki/Special:FilePath/VW_Arteon_2.0_TDI_SCR_4MOTION_DSG_Elegance_%E2%80%93_f_27032021.jpg?width=960',
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Volkswagen_Arteon_R-Line_IMG_3161.jpg?width=960'
+   ],
+   imgAlt:'Volkswagen Arteon I generacji liftback',
+   scores:[8.9,8.2,9.2,8.4,8.5],
+   pros:['Efektowne, niskie nadwozie bez ramek w drzwiach','Oszczędny diesel o dużym zasięgu','Bardzo przestronne wnętrze'],
+   cons:['Wysoka cena nowszych egzemplarzy','Diesel wymaga starannej kontroli układu DPF/AdBlue'],
+   verdict:'Dla tych, którzy chcą coupé z praktycznością kombi. Najlepszy wybór, jeśli robisz duże przebiegi i zależy ci na wyglądzie.'
+ },
+ {
+   id:'camry',
+   name:'Toyota Camry',
+   variant:'2.5 Hybrid 218 KM',
+   gen:'VIII gen. (XV70), 2019–2023',
+   body:'Sedan',
+   fuel:'Hybryda',
+   min:140000,max:185000,rating:8.5,hp:218,acc:8.3,fc:4.6,boot:524,
+   engine:'2.5 R4 + silnik elektryczny, 218 KM łącznie',
+   trans:'e-CVT',
+   drive:'Przedni (FWD)',
+   dim:'4885 × 1840 × 1445 mm',
+   color:'#8a8f98',
+   images:[
+     'https://commons.wikimedia.org/wiki/Special:FilePath/2019_Toyota_Camry_Ascent_Sport_hybrid_sedan_(2020-01-10)_01.jpg?width=960',
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Camry_Hybrid_(XV70)_%E2%80%93_f_01082021.jpg?width=960'
+   ],
+   imgAlt:'Toyota Camry VIII generacji (XV70) sedan',
+   scores:[8.8,9.3,7.8,9.8,7.6],
+   pros:['Legendarna niezawodność hybrydy Toyoty','Niskie spalanie i spokojna kultura pracy','Bardzo wysoka wartość odsprzedaży'],
+   cons:['Wnętrze mniej wyrafinowane stylistycznie','Przeciętne dynamiczne wrażenia z jazdy'],
+   verdict:'Auto dla spokojnych i rozsądnych. Kupujesz je raz i jeździsz latami, bez nerwowego zaglądania w kosztorys serwisu.'
+ },
+ {
+   id:'508',
+   name:'Peugeot 508',
+   variant:'Hybrid 225 KM (PHEV)',
+   gen:'II gen., 2019–2023',
+   body:'Liftback',
+   fuel:'Hybryda',
+   min:130000,max:175000,rating:8.3,hp:225,acc:7.4,fc:1.5,boot:454,
+   engine:'1.6 PureTech + silnik elektryczny, 225 KM',
+   trans:'Automat EAT8',
+   drive:'Przedni (FWD)',
+   dim:'4750 × 1859 × 1403 mm',
+   color:'#1d3557',
+   images:[
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Peugeot_508_II_IMG_2433.jpg?width=960',
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Peugeot_508_SW_Hybrid_225_e-EAT8_GT_Line_%E2%80%93_f_19092020.jpg?width=960'
+   ],
+   imgAlt:'Peugeot 508 II generacji liftback',
+   scores:[8.4,7.4,9.6,7.4,8.1],
+   pros:['Odważna stylistyka i świetne i-Cockpit','Możliwość jazdy elektrycznej na krótkich dystansach','Zwinne prowadzenie'],
+   cons:['Mniejszy bagażnik w wersji hybrydowej','Niska kabina utrudnia wsiadanie'],
+   verdict:'Dla tych, którzy chcą wyróżnić się na parkingu. Szczególnie dobra, jeśli codziennie pokonujesz krótkie dystanse i masz gdzie ładować.'
+ },
+ {
+   id:'stinger',
+   name:'Kia Stinger',
+   variant:'2.0 T-GDI 255 KM',
+   gen:'I gen., 2018–2023',
+   body:'Liftback',
+   fuel:'Benzyna',
+   min:120000,max:165000,rating:8.4,hp:255,acc:6.0,fc:9.5,boot:406,
+   engine:'2.0 T-GDI R4 turbo, 255 KM / 353 Nm',
+   trans:'Automat 8-biegowy',
+   drive:'Tylny (RWD)',
+   dim:'4830 × 1870 × 1400 mm',
+   color:'#a3341f',
+   images:[
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Kia_Stinger_GT_IMG_2457.jpg?width=960',
+     'https://commons.wikimedia.org/wiki/Special:FilePath/2018_Kia_Stinger_GT_V6_Twin_Turbo_3.3_Front.jpg?width=960'
+   ],
+   imgAlt:'Kia Stinger I generacji liftback',
+   scores:[8.0,6.8,8.8,8.0,8.6],
+   pros:['Napęd na tylną oś i prawdziwy charakter GT','Znakomite osiągi za rozsądne pieniądze','Bogate wyposażenie seryjne'],
+   cons:['Spalanie powyżej 10 l w mieście','Mniejsza praktyczność niż u rywali'],
+   verdict:'Dla entuzjastów, którzy chcą emocji bez ceny niemieckiego coupé. To najbardziej „sportowa” propozycja w zestawieniu.'
+ },
+ {
+   id:'giulia',
+   name:'Alfa Romeo Giulia',
+   variant:'2.0 Turbo 280 KM Veloce Q4',
+   gen:'I gen. FL, 2019–2023',
+   body:'Sedan',
+   fuel:'Benzyna',
+   min:125000,max:170000,rating:8.2,hp:280,acc:5.2,fc:7.4,boot:480,
+   engine:'2.0 Turbo R4, 280 KM / 400 Nm',
+   trans:'Automat 8-biegowy ZF',
+   drive:'Na cztery koła (Q4)',
+   dim:'4643 × 1860 × 1436 mm',
+   color:'#9b1c2e',
+   images:[
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Alfa_Romeo_Giulia_Veloce_IMG_3334.jpg?width=960',
+     'https://commons.wikimedia.org/wiki/Special:FilePath/2018_Alfa_Romeo_Giulia_Veloce_2.0_Front.jpg?width=960'
+   ],
+   imgAlt:'Alfa Romeo Giulia I generacji sedan',
+   scores:[7.8,6.6,9.4,6.8,8.0],
+   pros:['Najlepsze prowadzenie w klasie','Dynamika i brzmienie z duszą','Piękna, włoska stylistyka'],
+   cons:['Elektronika i drobiazgi wymagają uwagi przy zakupie','Droższy serwis niż u japońskich rywali'],
+   verdict:'Dla kierowców, którzy kupują sercem. Przed zakupem warto zrobić dokładny przegląd w ASO i sprawdzić historię serwisową.'
+ },
+ {
+   id:'cx5',
+   name:'Mazda CX-5',
+   variant:'2.5 Skyactiv-G 194 KM AWD',
+   gen:'II gen. FL, 2021–2024',
+   body:'SUV',
+   fuel:'Benzyna',
+   min:115000,max:155000,rating:8.6,hp:194,acc:9.0,fc:7.8,boot:522,
+   engine:'2.5 R4 wolnossący, 194 KM / 258 Nm',
+   trans:'Automat 6-biegowy',
+   drive:'Na cztery koła (AWD)',
+   dim:'4575 × 1845 × 1680 mm',
+   color:'#5b6b7c',
+   images:[
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Mazda_CX-5_Skyactiv-G_194_AWD_Sports-Line_(II,_Facelift)_%E2%80%93_f_13082022.jpg?width=960',
+     'https://commons.wikimedia.org/wiki/Special:FilePath/2022_Mazda_CX-5_2.5_S_Select_in_Soul_Red_Crystal,_front_left.jpg?width=960'
+   ],
+   imgAlt:'Mazda CX-5 II generacji SUV',
+   scores:[8.5,8.1,9.0,9.4,8.4],
+   pros:['Napęd AWD i wyższa pozycja za kierownicą','Niezawodna jednostka bez turbosprężarki','Wnętrze z poziomu premium'],
+   cons:['Skromniejszy bagażnik niż w liftbackach','Hałas z nadkoli przy wyższych prędkościach'],
+   verdict:'Dla osób, które potrzebują wyższego nadwozia i napędu na cztery koła, ale nie chcą płacić za marki premium.'
+ },
+ {
+   id:'octavia',
+   name:'Škoda Octavia RS',
+   variant:'2.0 TSI 245 KM DSG',
+   gen:'IV gen., 2020–2024',
+   body:'Kombi',
+   fuel:'Benzyna',
+   min:135000,max:175000,rating:8.9,hp:245,acc:6.7,fc:7.3,boot:640,
+   engine:'2.0 TSI R4 turbo, 245 KM / 370 Nm',
+   trans:'DSG 7-biegowa',
+   drive:'Przedni (FWD)',
+   dim:'4689 × 1829 × 1457 mm',
+   color:'#b8860b',
+   images:[
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Skoda_Octavia_IV_Combi_RS_IMG_4255.jpg?width=960',
+     'https://commons.wikimedia.org/wiki/Special:FilePath/Skoda_Octavia_Combi_RS_2.0_TSI_DSG_(IV)_%E2%80%93_f_26062021.jpg?width=960'
+   ],
+   imgAlt:'Škoda Octavia IV Combi RS kombi',
+   scores:[8.6,8.2,8.5,8.4,9.4],
+   pros:['Rodzinne kombi z charakterem hot hatcha','Gigantyczny bagażnik 640 l','Bogate wyposażenie bezpieczeństwa'],
+   cons:['Sztywne zawieszenie na polskich drogach','Skrajnie sportowy wygląd nie każdemu odpowiada'],
+   verdict:'Dla tych, którzy chcą jednego auta do wszystkiego. Dowiezie rodzinę na urlop i pozwoli się dobrze bawić po drodze.'
+ }
+];
+
+const PL = n => n.toLocaleString('pl-PL').replace(/\u00a0/g,' ');
+const ICON={arrow:'M5 12h14M12 5l7 7-7 7',x:'M18 6 6 18M6 6l12 12',check:'M20 6 9 17l-5-5',star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',alert:'M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01',bolt:'M13 2 3 14h9l-1 8 10-12h-9l1-8z',gauge:'M12 14l4-4M3.34 19a10 10 0 1 1 17.32 0',fuel:'M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5',box:'M21 8 12 3 3 8v8l9 5 9-5zM3.3 7 12 12l8.7-5M12 22V12',scale:'M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2',sliders:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',chev:'m6 9 6 6 6-6',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42',moon:'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z',up:'M12 19V5M5 12l7-7 7 7'};
+const Icon=({n,s=18,fill,cls=''})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill=${fill?'currentColor':'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className=${cls} aria-hidden="true"><path d=${ICON[n]}/></svg>`;
+
+/* Awaryjna ilustracja wektorowa SVG w razie niedostępności obu adresów URL */
+const BODY={
+ Sedan:{b:'M14 118 L34 102 L104 94 L146 66 L250 64 L300 94 L372 102 L388 120 Z',w:'M153 72 L246 71 L287 93 L122 95 Z'},
+ Kombi:{b:'M14 118 L34 102 L100 94 L142 66 L322 64 L356 78 L374 102 L388 120 Z',w:'M150 72 L318 71 L346 85 L342 94 L120 95 Z'},
+ Liftback:{b:'M14 118 L34 102 L104 94 L146 64 L238 58 L338 94 L374 102 L388 120 Z',w:'M153 70 L236 64 L322 93 L122 95 Z'},
+ SUV:{b:'M14 120 L32 98 L108 90 L146 56 L304 56 L342 88 L376 98 L390 122 Z',w:'M154 63 L298 63 L328 88 L122 91 Z'}};
+function Wheel({cx}){return html`<g><circle cx=${cx} cy="121" r="27" fill="#0c0d0f"/><circle cx=${cx} cy="121" r="22" fill="#1c1e22"/><g className="wheel"><circle cx=${cx} cy="121" r="15" fill="#d5d9de"/>${[0,1,2,3,4].map(k=>{const a=k*72*Math.PI/180;return html`<line key=${k} x1=${cx} y1="121" x2=${cx+14*Math.cos(a)} y2=${121+14*Math.sin(a)} stroke="#6b7078" strokeWidth="3" strokeLinecap="round"/>`})}<circle cx=${cx} cy="121" r="4" fill="#14171a"/></g></g>`}
+function CarVectorFallback({car}){
+  const u=car.id,B=BODY[car.body];
+  return html`<div className="w-full h-full flex items-center justify-center px-4 pt-6"><svg viewBox="0 0 400 170" className="w-full h-full overflow-visible" role="img" aria-label=${'Ilustracja: '+car.name}>
+    <defs>
+      <linearGradient id=${'p'+u} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor=${car.color}/><stop offset="1" stopColor="#0d0e10"/></linearGradient>
+      <linearGradient id=${'h'+u} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".5"/><stop offset=".45" stopColor="#fff" stopOpacity="0"/></linearGradient>
+      <linearGradient id=${'w'+u} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e8f0f7"/><stop offset="1" stopColor="#2c3a49"/></linearGradient>
+    </defs>
+    <ellipse cx="200" cy="148" rx="180" ry="8" fill="#000" opacity=".28"/>
+    <path d=${B.b} fill=${'url(#p'+u+')'} stroke="#0d0e10" strokeOpacity=".5" strokeWidth="1.2" strokeLinejoin="round"/>
+    <path d=${B.b} fill=${'url(#h'+u+')'}/>
+    <path d=${B.w} fill=${'url(#w'+u+')'} stroke="#0d0e10" strokeOpacity=".6" strokeWidth="1"/>
+    <path d="M212 95 L211 124M128 96 L126 124" stroke="#000" strokeOpacity=".28" strokeWidth="1.2"/>
+    <path d="M30 108 H378" stroke="#fff" strokeOpacity=".35" strokeWidth="1"/>
+    <path d="M28 123 H382" stroke="#0d0e10" strokeOpacity=".55" strokeWidth="5" strokeLinecap="round"/>
+    <path d="M364 103 L384 108 L381 113 L360 110 Z" fill="#fff6c9"/>
+    <rect x="13" y="105" width="11" height="6" rx="2" fill="#e2352b"/>
+    <${Wheel} cx="100"/><${Wheel} cx="300"/>
+  </svg></div>`;
+}
+
+/* Pełnokadrowy komponent zdjęcia z 2-stopniowym fallbackiem URL -> SVG */
+function CarArt({car,mode='card'}){
+  const [idx,setIdx]=useState(0);
+  const [loaded,setLoaded]=useState(false);
+  const sources=car.images||[];
+  useEffect(()=>{setIdx(0);setLoaded(false)},[car.id]);
+
+  if(idx>=sources.length)return html`<${CarVectorFallback} car=${car}/>`;
+
+  const eager=mode==='hero'||mode==='drawer';
+  const imgCls=eager
+    ?'w-full h-full object-cover object-center transition-all duration-700 ease-out '+(loaded?'opacity-100 scale-100':'opacity-0 scale-105')
+    :'w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-105 '+(loaded?'opacity-100':'opacity-0');
+
+  const handleErr=()=>{setLoaded(false);setIdx(i=>i+1)};
+
+  return html`<div className="relative w-full h-full overflow-hidden">
+    ${!loaded&&html`<div className="absolute inset-0 animate-pulse" style=${{background:'linear-gradient(135deg,'+car.color+'33,rgb(var(--tile)))'}}></div>`}
+    <img
+      key=${sources[idx]}
+      src=${sources[idx]}
+      alt=${car.imgAlt||car.name}
+      loading=${eager?'eager':'lazy'}
+      referrerPolicy="no-referrer"
+      onLoad=${()=>setLoaded(true)}
+      onError=${handleErr}
+      className=${imgCls}
+    />
+  </div>`;
+}
+
+function Reveal({children,delay=0,className=''}){
+  const ref=useRef(null);const [on,setOn]=useState(false);
+  useEffect(()=>{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){setOn(true);io.disconnect()}},{threshold:.1});io.observe(ref.current);return()=>io.disconnect()},[]);
+  return html`<div ref=${ref} style=${{transitionDelay:delay+'ms'}} className=${'reveal '+(on?'in ':'')+className}>${children}</div>`;
+}
+function Bar({v,h='h-1.5',tone='bg-ember'}){
+  const [w,setW]=useState(0);useEffect(()=>{const t=setTimeout(()=>setW(v*10),150);return()=>clearTimeout(t)},[v]);
+  return html`<div className=${'w-full rounded-full bg-ink/10 overflow-hidden '+h}><div className=${'h-full rounded-full '+tone} style=${{width:w+'%',transition:'width 1.4s cubic-bezier(.2,.8,.2,1)'}}></div></div>`;
+}
+const Stars=({v})=>html`<span className="inline-flex gap-0.5 text-gold">${[0,1,2,3,4].map(i=>html`<span key=${i} className=${i<Math.round(v/2)?'':'opacity-25'}><${Icon} n="star" s=${13} fill=${true}/></span>`)}</span>`;
+
+function CarCard({car,i,onOpen,picked,toggle,blocked}){
+  const tilt=e=>{const t=e.currentTarget,r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transition='transform .12s';t.style.transform='perspective(900px) rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg) translateY(-8px)'};
+  const untilt=e=>{e.currentTarget.style.transition='';e.currentTarget.style.transform=''};
+  return html`<div className="rise" style=${{animationDelay:((i%3)*100+i*25)+'ms'}}>
+  <article onMouseMove=${tilt} onMouseLeave=${untilt} className="group relative rounded-[28px] bg-card border border-ink/10 overflow-hidden transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_32px_60px_-28px_rgba(20,23,26,.5)]">
+    <div onClick=${()=>onOpen(car)} role="button" tabIndex="0" onKeyDown=${e=>(e.key==='Enter'||e.key===' ')&&onOpen(car)} aria-label=${'Otwórz szczegóły: '+car.name} className="relative h-56 overflow-hidden cursor-pointer" style=${{background:'linear-gradient(160deg,'+car.color+'40,rgb(var(--tile)) 72%)'}}>
+      <div className="absolute inset-0"><${CarArt} car=${car} mode="card"/></div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/20"></div>
+      <span className="pointer-events-none absolute right-3 bottom-1 font-serif font-extrabold text-5xl leading-none text-white/25 select-none transition-transform duration-700 group-hover:-translate-x-1">${String(i+1).padStart(2,'0')}</span>
+      <span className="absolute top-4 left-4 text-[11px] font-medium tracking-widest uppercase px-3 py-1 rounded-full bg-paper/90 text-ink backdrop-blur-md border border-ink/10 shadow-sm">${car.body} · ${car.fuel}</span>
+      <span className="absolute bottom-4 left-4 font-mono text-sm font-semibold px-3 py-1 rounded-full bg-ink/90 text-paper backdrop-blur-md shadow-sm">${car.rating.toFixed(1)}/10</span>
+    </div>
+    <div className="p-6">
+      <h3 className="font-serif text-2xl font-extrabold leading-tight">${car.name}</h3>
+      <p className="text-sm text-ink/70 mt-0.5">${car.variant}</p>
+      <p className="text-xs text-ink/50">${car.gen}</p>
+      <p className="font-mono text-sm mt-4">${PL(car.min)} – ${PL(car.max)} PLN</p>
+      <div className="flex items-center gap-3 mt-3"><${Stars} v=${car.rating}/><div className="flex-1"><${Bar} v=${car.rating}/></div></div>
+      <dl className="grid grid-cols-4 gap-2 mt-5 text-center">
+        ${[['bolt',car.hp,'KM'],['gauge',car.acc.toFixed(1),'s 0–100'],['fuel',car.fc.toFixed(1),'l/100'],['box',car.boot,'l bagażnik']].map(([ic,v,l])=>html`<div key=${l} className="rounded-2xl bg-ink/5 py-2.5 px-1 transition-colors duration-300 group-hover:bg-ember/10"><div className="flex justify-center text-ink/50"><${Icon} n=${ic} s=${15}/></div><dd className="font-mono text-sm font-semibold mt-1">${v}</dd><dt className="text-[10px] text-ink/50 leading-tight">${l}</dt></div>`)}
+      </dl>
+      <div className="flex gap-2 mt-5">
+        <button onClick=${()=>onOpen(car)} className="flex-1 rounded-full bg-ink text-paper font-bold text-sm py-3 hover:bg-ember transition-colors duration-500">Sprawdź detale</button>
+        <button onClick=${()=>toggle(car.id)} disabled=${blocked&&!picked} aria-pressed=${picked} title="Dodaj do porównania" className=${'rounded-full px-4 border text-sm transition-all duration-300 '+(picked?'bg-ember text-white border-ember scale-110':'border-ink/25 hover:border-ember disabled:opacity-30')}><${Icon} n=${picked?'check':'scale'} s=${16}/></button>
+      </div>
+    </div>
+  </article></div>`;
+}
+
+function Drawer({car,onClose}){
+  useEffect(()=>{const k=e=>e.key==='Escape'&&onClose();document.addEventListener('keydown',k);return()=>document.removeEventListener('keydown',k)},[onClose]);
+  useEffect(()=>{document.body.style.overflow=car?'hidden':''},[car]);
+  const [shown,setShown]=useState(null);useEffect(()=>{if(car)setShown(car)},[car]);
+  const c=car||shown;const d=n=>({animationDelay:(120+n*90)+'ms'});
+  return html`<div className=${'fixed inset-0 z-50 '+(car?'':'pointer-events-none')} aria-hidden=${!car}>
+    <div onClick=${onClose} className=${'absolute inset-0 bg-forest/60 backdrop-blur-sm transition-opacity duration-700 '+(car?'opacity-100':'opacity-0')}></div>
+    <aside role="dialog" aria-label="Szczegóły modelu" className="absolute right-0 top-0 h-full w-full max-w-xl overflow-y-auto bg-paper/95 backdrop-blur-2xl border-l border-ink/10" style=${{transform:car?'none':'translateX(105%)',transition:'transform .8s cubic-bezier(.22,1,.36,1)'}}>
+    ${c&&html`<div key=${c.id}>
+      <div className="relative h-64 sm:h-72 overflow-hidden rounded-b-3xl shadow-md" style=${{background:'linear-gradient(160deg,'+c.color+'55,rgb(var(--tile)) 75%)'}}>
+        <div className="absolute inset-0"><${CarArt} car=${c} mode="drawer"/></div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25"></div>
+        <span className="absolute bottom-4 left-6 text-[11px] font-medium tracking-widest uppercase px-3 py-1 rounded-full bg-paper/90 text-ink backdrop-blur-md border border-ink/10">${c.body} · ${c.fuel}</span>
+        <button onClick=${onClose} aria-label="Zamknij" className="absolute top-4 right-4 w-10 h-10 grid place-items-center rounded-full bg-ink/90 text-paper backdrop-blur hover:bg-ember hover:rotate-90 transition-all duration-500 shadow-lg"><${Icon} n="x"/></button></div>
+      <div className="p-6 sm:p-8">
+        <div className="rise" style=${d(0)}><p className="text-xs tracking-widest uppercase text-ember font-bold">${c.gen}</p>
+        <h3 className="font-serif text-4xl font-extrabold leading-tight mt-1">${c.name}</h3><p className="text-ink/70">${c.variant}</p>
+        <div className="flex items-end justify-between mt-4"><span className="font-mono text-sm">${PL(c.min)} – ${PL(c.max)} PLN</span><span className="font-serif text-5xl font-extrabold text-ember">${c.rating.toFixed(1)}<span className="text-base font-sans text-ink/40">/10</span></span></div></div>
+        <div className="rise" style=${d(1)}><h4 className="mt-8 text-xs tracking-widest uppercase text-ink/50 font-bold">Specyfikacja</h4>
+        <dl className="mt-3 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-ink/5">
+          ${[['Silnik',c.engine],['Skrzynia biegów',c.trans],['Napęd',c.drive],['Wymiary (dł. × szer. × wys.)',c.dim],['Nadwozie',c.body+' · '+c.fuel],['Bagażnik',c.boot+' l'],['0–100 km/h',c.acc.toFixed(1)+' s'],['Średnie spalanie',c.fc.toFixed(1)+' l/100 km']].map(([k,v])=>html`<div key=${k} className="flex justify-between gap-4 px-4 py-2.5 text-sm"><dt className="text-ink/60">${k}</dt><dd className="font-mono text-right">${v}</dd></div>`)}
+        </dl></div>
+        <div className="rise" style=${d(2)}><h4 className="mt-8 text-xs tracking-widest uppercase text-ink/50 font-bold">Oceny cząstkowe</h4>
+        <div className="mt-3 space-y-3">${LABELS.map((l,i)=>html`<div key=${l}><div className="flex justify-between text-sm mb-1"><span>${l}</span><span className="font-mono text-ember font-semibold">${c.scores[i].toFixed(1)}</span></div><${Bar} v=${c.scores[i]} h="h-2"/></div>`)}</div></div>
+        <div className="rise grid sm:grid-cols-2 gap-4 mt-8" style=${d(3)}>
+          <div className="rounded-2xl bg-emerald-700/10 border border-emerald-700/20 p-4"><h5 className="font-bold text-emerald-600 text-sm mb-2">Plusy</h5><ul className="space-y-2 text-sm">${c.pros.map(p=>html`<li key=${p} className="flex gap-2"><span className="text-emerald-600 mt-0.5"><${Icon} n="check" s=${15}/></span>${p}</li>`)}</ul></div>
+          <div className="rounded-2xl bg-ember/10 border border-ember/25 p-4"><h5 className="font-bold text-ember text-sm mb-2">Na co uważać</h5><ul className="space-y-2 text-sm">${c.cons.map(p=>html`<li key=${p} className="flex gap-2"><span className="text-ember mt-0.5"><${Icon} n="alert" s=${15}/></span>${p}</li>`)}</ul></div>
+        </div>
+        <div className="rise mt-8 rounded-2xl bg-forest text-cream p-6" style=${d(4)}><h5 className="text-xs tracking-widest uppercase text-gold font-bold mb-2">Werdykt redakcji</h5><p className="font-serif text-lg leading-relaxed">${c.verdict}</p></div>
+      </div></div>`}
+    </aside></div>`;
+}
+
+function Compare({cars,remove}){
+  const rows=[['Cena od (PLN)',c=>c.min,v=>PL(v),'lo'],['Ocena redakcji',c=>c.rating,v=>v.toFixed(1),'hi'],['Moc (KM)',c=>c.hp,v=>v,'hi'],['0–100 km/h (s)',c=>c.acc,v=>v.toFixed(1),'lo'],['Spalanie (l/100 km)',c=>c.fc,v=>v.toFixed(1),'lo'],['Bagażnik (l)',c=>c.boot,v=>v,'hi'],['Napęd',c=>c.drive,v=>v,null],['Skrzynia',c=>c.trans,v=>v,null],...LABELS.map((l,i)=>[l,c=>c.scores[i],v=>v.toFixed(1),'hi'])];
+  return html`<div className="rise overflow-x-auto rounded-3xl bg-paper text-ink shadow-2xl">
+    <table className="w-full min-w-[640px] text-sm">
+      <thead><tr><th className="p-4"></th>${cars.map(c=>html`<th key=${c.id} className="p-4 text-left align-top"><div className="flex items-start justify-between gap-2"><div><div className="w-28 h-16 rounded-xl overflow-hidden mb-2 border border-ink/10 shadow-sm"><${CarArt} car=${c} mode="card"/></div><div className="font-serif font-extrabold text-lg">${c.name}</div><div className="text-xs text-ink/50 font-normal">${c.variant}</div></div><button onClick=${()=>remove(c.id)} aria-label="Usuń" className="text-ink/40 hover:text-ember"><${Icon} n="x" s=${16}/></button></div></th>`)}</tr></thead>
+      <tbody>${rows.map(([l,f,fmt,b])=>{const vals=cars.map(f);const best=b==='hi'?Math.max(...vals):b==='lo'?Math.min(...vals):null;
+        return html`<tr key=${l} className="border-t border-ink/10"><td className="p-4 text-ink/60">${l}</td>${cars.map((c,i)=>html`<td key=${c.id} className=${'p-4 font-mono '+(best!==null&&vals[i]===best?'text-ember font-semibold':'')}>${fmt(vals[i])}</td>`)}</tr>`})}</tbody>
+    </table></div>`;
+}
+
+const Chip=({a,v,set,l})=>html`<button onClick=${()=>set(v)} className=${'px-4 py-2 rounded-full text-sm transition-all duration-300 '+(a===v?'bg-ember text-white scale-105 shadow-lg':'bg-cream/10 text-cream hover:bg-cream/20')}>${l||v}</button>`;
+const Group=({t,children})=>html`<div><div className="text-[11px] tracking-[.25em] uppercase text-gold mb-3 font-bold">${t}</div><div className="flex flex-wrap gap-2">${children}</div></div>`;
+
+function CountUp({to,dec=0,suffix=''}){
+  const ref=useRef(null);const [v,setV]=useState(0);
+  useEffect(()=>{const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1600);setV(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.4});io.observe(ref.current);return()=>io.disconnect()},[to]);
+  return html`<span ref=${ref}>${v.toFixed(dec)}${suffix}</span>`;
+}
+function useTween(v){
+  const [d,setD]=useState(v);const r=useRef(v);
+  useEffect(()=>{const a=r.current,t0=performance.now();let raf;const step=t=>{const k=Math.min(1,(t-t0)/600);const x=a+(v-a)*(1-Math.pow(1-k,3));r.current=x;setD(x);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);return()=>cancelAnimationFrame(raf)},[v]);
+  return d;
+}
+function Podium({onOpen}){
+  const top=[...CARS].sort((a,b)=>b.rating-a.rating).slice(0,3);
+  const cols=[[top[1],2,'h-20'],[top[0],1,'h-32'],[top[2],3,'h-14']];
+  return html`<div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">${cols.map(([c,n,h],i)=>html`<${Reveal} key=${c.id} delay=${i*150} className=${n===1?'order-first md:order-none':''}><button onClick=${()=>onOpen(c)} className="group block w-full text-left"><div className="relative rounded-3xl overflow-hidden h-48 border border-ink/10 shadow-md transition-transform duration-500 group-hover:-translate-y-2" style=${{background:'linear-gradient(160deg,'+c.color+'44,rgb(var(--tile)) 75%)'}}><div className="absolute inset-0"><${CarArt} car=${c} mode="card"/></div><div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div><span className="absolute top-3 left-3 text-[10px] font-medium tracking-widest uppercase px-2.5 py-1 rounded-full bg-paper/90 text-ink backdrop-blur-md">${c.body} · ${c.fuel}</span></div><div className="mt-3 flex items-center justify-between"><div><div className="font-serif text-xl font-extrabold">${c.name}</div><div className="text-xs text-ink/60">${c.variant}</div></div><div className="font-mono text-ember font-semibold">${c.rating.toFixed(1)}</div></div><div className=${'mt-3 rounded-t-2xl grid place-items-center font-serif font-extrabold text-5xl text-cream '+h+' '+(n===1?'bg-ember':'bg-forest')}>${n}</div></button><//>`)}</div>`;
+}
+function Calc(){
+  const [id,setId]=useState('superb');const [km,setKm]=useState(15000);const [pr,setPr]=useState(6.8);
+  const c=CARS.find(x=>x.id===id);const yr=km/100*c.fc*pr;const yd=useTween(yr);const md=useTween(yr/12);
+  const lab='text-xs tracking-widest uppercase font-bold text-ink/50';
+  return html`<div className="grid lg:grid-cols-2 gap-8">
+    <div className="rounded-3xl border border-ink/10 bg-card p-7 space-y-6">
+      <label className="block"><span className=${lab}>Model</span><select value=${id} onChange=${e=>setId(e.target.value)} className="mt-2 w-full rounded-2xl bg-paper border border-ink/15 px-4 py-3 font-medium">${CARS.map(x=>html`<option key=${x.id} value=${x.id}>${x.name} – ${x.variant}</option>`)}</select></label>
+      <label className="block"><span className=${lab}>Przebieg roczny: <b className="font-mono text-ink">${PL(km)} km</b></span><input type="range" min="5000" max="40000" step="1000" value=${km} onChange=${e=>setKm(+e.target.value)} className="mt-3 w-full"/></label>
+      <label className="block"><span className=${lab}>Cena paliwa: <b className="font-mono text-ink">${pr.toFixed(2)} PLN/l</b></span><input type="range" min="5" max="8" step="0.05" value=${pr} onChange=${e=>setPr(+e.target.value)} className="mt-3 w-full"/></label>
+    </div>
+    <div className="relative overflow-hidden rounded-3xl bg-forest text-cream p-8 flex flex-col justify-between">
+      <div className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-ember/30 blur-2xl" style=${{animation:'float 6s ease-in-out infinite'}}></div>
+      <div className="relative"><div className="text-xs tracking-widest uppercase text-gold font-bold">Szacunkowy koszt paliwa rocznie</div><div className="font-serif font-extrabold text-6xl mt-3">${PL(Math.round(yd))} <span className="text-2xl text-cream/60">PLN</span></div></div>
+      <div className="relative mt-6 grid grid-cols-2 gap-4"><div className="rounded-2xl bg-cream/10 p-4"><div className="font-mono text-2xl">${PL(Math.round(md))}</div><div className="text-xs text-cream/60">PLN miesięcznie</div></div><div className="rounded-2xl bg-cream/10 p-4"><div className="font-mono text-2xl">${(c.fc*pr).toFixed(1)}</div><div className="text-xs text-cream/60">PLN / 100 km</div></div></div>
+      <p className="relative mt-5 text-xs text-cream/50">Wyliczenie na podstawie katalogowego spalania. W hybrydach plug-in realny koszt zależy od ładowania z gniazdka.</p>
+    </div></div>`;
+}
+const FAQ=[['Czym jest klasa średnia (segment D)?','To samochody o długości ok. 4,7–4,9 m, które oferują dużo miejsca w kabinie i bagażniku, wysoki komfort jazdy i bogate wyposażenie, a kosztują wyraźnie mniej niż limuzyny klasy wyższej.'],['Czy warto kupić auto z rynku wtórnego?','Zadbane, kilkuletnie egzemplarze tracą najwięcej na wartości w pierwszych latach, więc dają najlepszy stosunek ceny do jakości. Zawsze sprawdź historię serwisową i zrób przegląd w niezależnym warsztacie.'],['Hybryda, benzyna czy diesel?','Hybryda sprawdza się w mieście i przy mieszanej jeździe, diesel przy dużych przebiegach i w trasie, a benzyna to najprostsze rozwiązanie dla osób jeżdżących mniej. Wybór zależy od rocznego przebiegu.'],['Skąd pochodzą oceny redakcji?','Ocena ogólna łączy pięć kryteriów: komfort, koszty utrzymania, design, niezawodność i stosunek ceny do jakości. To nasze subiektywne zestawienie, a nie test laboratoryjny.']];
+function Faq(){
+  const [o,setO]=useState(0);
+  return html`<div className="divide-y divide-ink/15 border-y border-ink/15">${FAQ.map(([q,a],i)=>html`<div key=${q}><button onClick=${()=>setO(o===i?-1:i)} aria-expanded=${o===i} className="w-full flex items-center justify-between gap-4 py-5 text-left font-serif text-xl font-extrabold hover:text-ember transition-colors">${q}<span className=${'transition-transform duration-500 '+(o===i?'rotate-180':'')}><${Icon} n="chev"/></span></button><div className="fold" style=${{gridTemplateRows:o===i?'1fr':'0fr',opacity:o===i?1:0}}><div><p className="pb-5 text-ink/70 leading-relaxed max-w-3xl">${a}</p></div></div></div>`)}</div>`;
+}
+
+function App(){
+  const [body,setBody]=useState('Wszystkie');const [fuel,setFuel]=useState('Wszystkie');const [sort,setSort]=useState('ocena');
+  const [minR,setMinR]=useState(0);const [maxP,setMaxP]=useState(140000);const [fOpen,setFOpen]=useState(false);
+  const [open,setOpen]=useState(null);const [picked,setPicked]=useState([]);const [prog,setProg]=useState(0);
+  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('apex-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){return 'light'}});
+  useEffect(()=>{document.documentElement.dataset.theme=theme},[theme]);
+  useEffect(()=>{const m=e=>{const r=document.documentElement.style;r.setProperty('--mx',e.clientX+'px');r.setProperty('--my',e.clientY+'px')};addEventListener('mousemove',m);return()=>removeEventListener('mousemove',m)},[]);
+  const flip=()=>{const r=document.documentElement;r.classList.add('theming');setTheme(t=>{const n=t==='dark'?'light':'dark';try{localStorage.setItem('apex-theme',n)}catch(e){}return n});setTimeout(()=>r.classList.remove('theming'),800)};
+  useEffect(()=>{const f=()=>{const h=document.documentElement.scrollHeight-innerHeight;setProg(h>0?scrollY/h*100:0)};f();addEventListener('scroll',f);return()=>removeEventListener('scroll',f)},[]);
+  const list=useMemo(()=>CARS.filter(c=>(body==='Wszystkie'||c.body===body)&&(fuel==='Wszystkie'||c.fuel===fuel)&&c.rating>=minR&&c.min<=maxP).sort((a,b)=>sort==='ocena'?b.rating-a.rating:sort==='cena-asc'?a.min-b.min:b.min-a.min),[body,fuel,sort,minR,maxP]);
+  const active=[body!=='Wszystkie',fuel!=='Wszystkie',minR>0,maxP<140000].filter(Boolean).length;
+  const reset=()=>{setBody('Wszystkie');setFuel('Wszystkie');setMinR(0);setMaxP(140000);setSort('ocena')};
+  const toggle=id=>setPicked(p=>p.includes(id)?p.filter(x=>x!==id):p.length<3?[...p,id]:p);
+  const pc=picked.map(id=>CARS.find(c=>c.id===id));
+  const go=id=>document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  const openFilters=()=>{setFOpen(true);go('modele')};
+  const sig=[body,fuel,sort,minR].join('|');
+  const heroCar=CARS[1];
+  return html`<div>
+    <div className="curtain" aria-hidden="true"><span>APEX MID-CLASS</span></div>
+    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div className="gridbg"></div>
+      <div className="orb" style=${{background:'#E4572E',width:'42rem',height:'42rem',top:'-10rem',right:'-10rem',animation:'drift1 26s ease-in-out infinite alternate'}}></div>
+      <div className="orb" style=${{background:'#2f6b4f',width:'38rem',height:'38rem',top:'35%',left:'-12rem',animation:'drift2 32s ease-in-out infinite alternate'}}></div>
+      <div className="orb" style=${{background:'#C99A2E',width:'30rem',height:'30rem',bottom:'-10rem',right:'25%',animation:'drift3 38s ease-in-out infinite alternate'}}></div>
+      <div className="spot"></div>
+    </div>
+    <div className="fixed top-0 left-0 h-1 z-[60] bg-ember" style=${{width:prog+'%'}}></div>
+    <nav className="fixed left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-5xl rounded-full bg-paper/70 backdrop-blur-xl border border-ink/10 shadow-lg" style=${{top:'calc(env(safe-area-inset-top,0px) + 12px)',animation:'rise .9s cubic-bezier(.2,.8,.2,1) both'}}>
+      <div className="px-5 h-14 flex items-center justify-between">
+        <a href="#" className="font-serif font-extrabold tracking-wide text-lg">APEX <span className="text-ember">MID-CLASS</span></a>
+        <div className="hidden sm:flex items-center gap-7 text-sm font-medium">
+          <button onClick=${()=>go('modele')} className="hover:text-ember transition">Modele</button>
+          <button onClick=${()=>go('porownywarka')} className="hover:text-ember transition">Porównywarka</button>
+          <button onClick=${()=>go('ranking')} className="hover:text-ember transition">Ranking</button>
+        </div>
+        <div className="flex items-center gap-2"><button onClick=${flip} aria-label="Przełącz tryb dzienny i nocny" title="Tryb dzienny / nocny" className="w-10 h-10 grid place-items-center rounded-full border border-ink/20 hover:border-ember hover:text-ember transition-colors duration-300"><span key=${theme} className="inline-block" style=${{animation:'spinin .6s cubic-bezier(.2,.8,.2,1)'}}><${Icon} n=${theme==='dark'?'sun':'moon'} s=${18}/></span></button><button onClick=${openFilters} className="flex items-center gap-2 text-sm font-bold rounded-full bg-ink text-paper px-4 py-2 hover:bg-ember transition-colors duration-300"><${Icon} n="sliders" s=${15}/> Filtry${active>0?' ('+active+')':''}</button></div>
+      </div>
+    </nav>
+
+    <header className="relative min-h-screen flex items-center overflow-hidden">
+      <div className="relative max-w-7xl mx-auto px-5 pt-32 pb-16 grid lg:grid-cols-2 gap-10 items-center w-full">
+        <div>
+          <p className="rise text-xs tracking-[.35em] uppercase font-bold text-ember" style=${{animationDelay:'150ms'}}>Magazyn · Katalog · Ranking 2026</p>
+          <h1 className="rise font-serif font-extrabold text-6xl sm:text-7xl xl:text-8xl leading-[.95] tracking-tight mt-5" style=${{animationDelay:'300ms'}}>Złoty środek <span className="italic font-medium text-ember">motoryzacji.</span></h1>
+          <p className="rise mt-6 text-xl font-serif text-ink/80" style=${{animationDelay:'450ms'}}>Styl i osiągi w rozsądnej cenie.</p>
+          <p className="rise mt-5 max-w-xl text-ink/70 leading-relaxed" style=${{animationDelay:'550ms'}}>Klasa średnia to segment, w którym liczy się wszystko naraz: elegancja nadwozia, komfort na długich trasach, przyzwoita dynamika i koszty, które nie odbierają radości z jazdy. Wybraliśmy dziewięć sprawdzonych modeli i oceniliśmy je uczciwie, jak robi to dobra redakcja.</p>
+          <button onClick=${()=>go('modele')} className="rise group mt-9 inline-flex items-center gap-3 rounded-full bg-ink text-paper font-bold px-8 py-4 hover:bg-ember hover:gap-5 transition-all duration-500" style=${{animationDelay:'700ms'}}>Przeglądaj katalog <${Icon} n="arrow" s=${20}/></button>
+        </div>
+        <div className="relative aspect-square w-full max-w-[560px] mx-auto">
+          <div className="absolute inset-[6%] rounded-full bg-ember" style=${{animation:'float 7s ease-in-out infinite'}}></div>
+          <div className="absolute inset-0 rounded-full border border-ink/25" style=${{animation:'float 7s ease-in-out infinite reverse'}}></div>
+          <div onClick=${()=>setOpen(heroCar)} role="button" tabIndex="0" onKeyDown=${e=>(e.key==='Enter'||e.key===' ')&&setOpen(heroCar)} aria-label="Zobacz szczegóły: Škoda Superb" className="group cursor-pointer absolute inset-[12%] rounded-full overflow-hidden shadow-[0_32px_64px_-20px_rgba(20,23,26,0.55)] border-4 border-paper bg-forest" style=${{animation:'drive 1.4s cubic-bezier(.2,.8,.2,1) .4s both'}}>
+            <${CarArt} car=${heroCar} mode="hero"/>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+            <div className="absolute bottom-6 inset-x-6 flex flex-col items-center text-center text-cream">
+              <div className="text-[10px] tracking-[.25em] uppercase text-gold font-bold">Lider rankingu redakcji</div>
+              <div className="font-serif text-xl sm:text-2xl font-extrabold leading-tight mt-0.5">${heroCar.name}</div>
+              <span className="mt-2 text-xs font-medium px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/25">Zobacz szczegóły →</span>
+            </div>
+          </div>
+          <div className="rise absolute -left-2 top-[8%] bg-paper rounded-2xl px-4 py-3 shadow-xl border border-ink/10" style=${{animationDelay:'1.2s'}}><div className="font-serif text-2xl font-extrabold">9.2<span className="text-sm text-ink/40">/10</span></div><div className="text-[11px] text-ink/60">Ocena redakcji</div></div>
+          <div className="rise absolute right-0 bottom-[10%] bg-forest text-cream rounded-2xl px-4 py-3 shadow-xl" style=${{animationDelay:'1.4s'}}><div className="font-mono text-lg">od 95 000 PLN</div><div className="text-[11px] text-cream/60">zadbane egzemplarze</div></div>
+        </div>
+      </div>
+      <div className="road absolute bottom-8 inset-x-0"></div>
+    </header>
+    <div className="overflow-hidden bg-forest text-cream py-4"><div className="flex w-max gap-12 whitespace-nowrap" style=${{animation:'marquee 45s linear infinite'}}>${[...CARS,...CARS].map((c,i)=>html`<span key=${i} className="font-serif italic text-xl opacity-80">${c.name} <span className="text-ember not-italic">✦</span></span>`)}</div></div>
+
+    <main>
+    <section className="max-w-7xl mx-auto px-5 pt-20"><div className="grid grid-cols-2 lg:grid-cols-4 gap-4">${[[CARS.length,0,'','modeli w teście'],[5,0,'','kryteriów oceny'],[Math.max(...CARS.map(c=>c.boot)),0,' l','największy bagażnik'],[Math.min(...CARS.map(c=>c.acc)),1,' s','najszybsze 0–100 km/h']].map(([v,d,u,l],i)=>html`<${Reveal} key=${l} delay=${i*100}><div className="rounded-3xl border border-ink/10 bg-card p-6 text-center transition-all duration-500 hover:-translate-y-1 hover:border-ember/50"><div className="font-serif font-extrabold text-5xl text-ember"><${CountUp} to=${v} dec=${d} suffix=${u}/></div><div className="mt-2 text-sm text-ink/60">${l}</div></div><//>`)}</div></section>
+    <section className="max-w-7xl mx-auto px-5 pt-24"><${Reveal}><p className="text-xs tracking-[.35em] uppercase font-bold text-ember">Dlaczego klasa średnia?</p><h2 className="mt-3 font-serif text-5xl font-extrabold tracking-tight">Rozsądek, który wygląda świetnie</h2><//>
+      <div className="mt-10 grid md:grid-cols-3 gap-6">${[['scale','Złoty środek','Więcej przestrzeni i komfortu niż w kompaktach, a koszty niższe niż w klasie wyższej. Segment D łączy to, co najlepsze.'],['box','Praktyczność na co dzień','Duże bagażniki, wygodne kanapy i bogate wyposażenie sprawiają, że jedno auto wystarcza i do miasta, i na wakacyjną trasę.'],['fuel','Rozsądne koszty','Sprawdzone silniki, dobra dostępność części i atrakcyjne ceny używanych egzemplarzy utrzymują rachunki w ryzach.']].map(([ic,t,d],i)=>html`<${Reveal} key=${t} delay=${i*120}><div className="group relative h-full overflow-hidden rounded-3xl bg-forest text-cream p-7 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"><div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-ember/20 transition-transform duration-700 group-hover:scale-150"></div><div className="relative w-12 h-12 grid place-items-center rounded-2xl bg-ember text-white transition-transform duration-500 group-hover:rotate-12"><${Icon} n=${ic} s=${22}/></div><h3 className="relative font-serif text-2xl font-extrabold mt-5">${t}</h3><p className="relative mt-2 text-cream/70 text-sm leading-relaxed">${d}</p></div><//>`)}</div></section>
+    <section id="modele" className="max-w-7xl mx-auto px-5 pt-24 pb-20">
+      <${Reveal}><p className="text-xs tracking-[.35em] uppercase font-bold text-ember">Katalog</p><h2 className="mt-3 font-serif text-5xl font-extrabold tracking-tight">Modele, które warto znać</h2><//>
+      <div className="mt-10">
+        <div className="flex flex-wrap items-end gap-4">
+          <button onClick=${()=>setFOpen(!fOpen)} aria-expanded=${fOpen} className=${'flex items-center gap-3 rounded-t-3xl px-6 py-4 font-bold transition-colors duration-500 '+(fOpen?'bg-forest text-cream':'bg-ink text-paper hover:bg-ember')}><${Icon} n="sliders" s=${18}/> Filtry${active>0?html`<span className="grid place-items-center w-6 h-6 rounded-full bg-ember text-xs">${active}</span>`:null}<span className=${'transition-transform duration-500 '+(fOpen?'rotate-180':'')}><${Icon} n="chev" s=${18}/></span></button>
+          <p className="pb-3 font-mono text-sm text-ink/60">Wyniki: ${list.length} z ${CARS.length}</p>
+          ${active>0&&html`<button onClick=${reset} className="pb-3 text-sm underline underline-offset-4 hover:text-ember">Wyczyść filtry</button>`}
+        </div>
+        <div className="fold" style=${{gridTemplateRows:fOpen?'1fr':'0fr',opacity:fOpen?1:0}}><div>
+          <div className="rounded-b-3xl rounded-tr-3xl bg-forest text-cream p-6 sm:p-8 grid gap-8 md:grid-cols-2">
+            <${Group} t="Nadwozie">${['Wszystkie','Sedan','Kombi','Liftback','SUV'].map(v=>html`<${Chip} key=${v} a=${body} v=${v} set=${setBody}/>`)}<//>
+            <${Group} t="Napęd">${['Wszystkie','Benzyna','Hybryda','Diesel'].map(v=>html`<${Chip} key=${v} a=${fuel} v=${v} set=${setFuel}/>`)}<//>
+            <${Group} t="Minimalna ocena">${[[0,'Dowolna'],[8.5,'8,5 i więcej'],[9,'9 i więcej']].map(([v,l])=>html`<${Chip} key=${v} a=${minR} v=${v} l=${l} set=${setMinR}/>`)}<//>
+            <${Group} t="Sortowanie">${[['ocena','Ocena redakcji'],['cena-asc','Cena rosnąco'],['cena-desc','Cena malejąco']].map(([v,l])=>html`<${Chip} key=${v} a=${sort} v=${v} l=${l} set=${setSort}/>`)}<//>
+            <div className="md:col-span-2"><div className="text-[11px] tracking-[.25em] uppercase text-gold mb-3 font-bold">Cena od: do <span className="font-mono text-cream">${PL(maxP)} PLN</span></div>
+              <input type="range" min="95000" max="140000" step="5000" value=${maxP} onChange=${e=>setMaxP(+e.target.value)} className="w-full" aria-label="Maksymalna cena od"/></div>
+          </div>
+        </div></div>
+      </div>
+      ${list.length===0?html`<div className="rise mt-8 rounded-3xl border border-dashed border-ink/25 p-12 text-center text-ink/60">Brak modeli dla wybranych filtrów. Zmień kryteria lub <button onClick=${reset} className="underline hover:text-ember">wyczyść filtry</button>.</div>`:html`<div className="mt-8 grid sm:grid-cols-2 xl:grid-cols-3 gap-7">${list.map((c,i)=>html`<${CarCard} key=${c.id+sig} car=${c} i=${i} onOpen=${setOpen} picked=${picked.includes(c.id)} toggle=${toggle} blocked=${picked.length>=3}/>`)}</div>`}
+    </section>
+
+    <section id="ranking" className="max-w-7xl mx-auto px-5 pb-24"><${Reveal}><p className="text-xs tracking-[.35em] uppercase font-bold text-ember">Ranking</p><h2 className="mt-3 font-serif text-5xl font-extrabold tracking-tight">Podium redakcji</h2><p className="mt-3 text-ink/70 max-w-2xl">Trzy modele z najwyższą oceną ogólną. Kliknij auto, aby zobaczyć szczegóły.</p><//><div className="mt-10"><${Podium} onOpen=${setOpen}/></div></section>
+    <section id="kalkulator" className="max-w-7xl mx-auto px-5 pb-24"><${Reveal}><p className="text-xs tracking-[.35em] uppercase font-bold text-ember">Kalkulator</p><h2 className="mt-3 font-serif text-5xl font-extrabold tracking-tight">Ile kosztuje paliwo w ciągu roku?</h2><//><div className="mt-10"><${Calc}/></div></section>
+
+    <section id="porownywarka" className="bg-forest text-cream rounded-[2.5rem] mx-3 sm:mx-6 mb-24">
+      <div className="max-w-7xl mx-auto px-5 py-20">
+        <${Reveal}><p className="text-xs tracking-[.35em] uppercase font-bold text-gold">Szybkie porównanie</p><h2 className="mt-3 font-serif text-5xl font-extrabold tracking-tight">Dwa lub trzy auta obok siebie</h2><p className="mt-3 text-cream/70 max-w-2xl">Zaznacz ikoną wagi wybrane modele na kartach. Najlepsza wartość w każdym wierszu jest podświetlona na pomarańczowo.</p><//>
+        <div className="mt-10">${pc.length<2?html`<div className="rounded-3xl border border-dashed border-cream/30 p-12 text-center text-cream/70"><div className="flex justify-center mb-3 text-gold"><${Icon} n="scale" s=${30}/></div>Wybrano ${pc.length} z min. 2 modeli. Dodaj kolejne auta z katalogu.</div>`:html`<${Compare} key=${picked.join()} cars=${pc} remove=${toggle}/>`}</div>
+      </div>
+    </section>
+    <section id="faq" className="max-w-4xl mx-auto px-5 pb-28"><${Reveal}><p className="text-xs tracking-[.35em] uppercase font-bold text-ember">FAQ</p><h2 className="mt-3 mb-8 font-serif text-5xl font-extrabold tracking-tight">Najczęstsze pytania</h2><//><${Reveal} delay=${120}><${Faq}/><//></section>
+    </main>
+
+    <footer className="bg-forest text-cream rounded-t-[2.5rem]">
+      <div className="max-w-7xl mx-auto px-5 pt-16 pb-8">
+        <div className="font-serif font-extrabold text-5xl sm:text-7xl tracking-tight">APEX <span className="text-ember italic font-medium">mid-class</span></div>
+        <div className="grid md:grid-cols-3 gap-10 text-sm mt-12">
+          <p className="text-cream/60 leading-relaxed">Niezależny przewodnik po samochodach klasy średniej: stylowych, niezawodnych i osiągalnych cenowo.</p>
+          <ul className="space-y-2"><li><button onClick=${()=>go('modele')} className="hover:text-ember">Modele</button></li><li><button onClick=${()=>go('porownywarka')} className="hover:text-ember">Porównywarka</button></li><li><button onClick=${()=>go('ranking')} className="hover:text-ember">Ranking</button></li></ul>
+          <p className="text-cream/50 leading-relaxed">Ceny są orientacyjne i dotyczą zadbanych egzemplarzy z rynku wtórnego lub bazowych wersji nowych aut. Parametry pochodzą z danych producentów i mogą się różnić w zależności od rocznika i wyposażenia.</p>
+        </div>
+        <div className="border-t border-cream/10 mt-12 pt-5 text-xs text-cream/40">© 2026 APEX MID-CLASS</div>
+      </div>
+    </footer>
+
+    ${prog>10&&html`<button onClick=${()=>scrollTo({top:0,behavior:'smooth'})} aria-label="Do góry" className="rise fixed right-4 bottom-4 z-30 w-12 h-12 grid place-items-center rounded-full bg-ember text-white shadow-xl hover:-translate-y-1 transition-transform duration-300"><${Icon} n="up"/></button>`}
+    ${pc.length>0&&html`<div className="rise fixed bottom-4 inset-x-0 z-30 flex justify-center px-4"><button onClick=${()=>go('porownywarka')} className="flex items-center gap-3 rounded-full bg-ink text-paper px-6 py-3 text-sm font-bold shadow-2xl hover:bg-ember transition-colors duration-300"><${Icon} n="scale" s=${16}/> Porównaj (${pc.length}/3)</button></div>`}
+    <${Drawer} car=${open} onClose=${()=>setOpen(null)}/>
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+</body>
+</html>
